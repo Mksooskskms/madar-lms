@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madar | أكاديمية Front-End</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header>
+    <nav class="nav">
+      <a href="./index.html" class="brand">
+        <div class="logo-orbit"><span class="logo-text">M</span></div>
+        <div>
+          <div style="font-weight:900;font-size:1.15rem;">Madar</div>
+          <div style="font-size:0.75rem;color:var(--muted);">أكاديمية Front-End</div>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#roadmap">خطة المسار</a>
+        <a href="./lesson.html">استوديو الدروس</a>
+        <a href="#lessons">المسارات</a>
+        <a href="#quiz">الأسئلة</a>
+        <a href="#tasks">التاسكات</a>
+        <button type="button" class="btn btn-ghost" id="toggleAccentBtn" style="padding:7px 12px;font-size:0.84rem;">تغيير اللمعة</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="hero-pills">
+          <div class="instructor-pill">
+            <span class="instructor-dot"></span>
+            <span class="instructor-name">Eng. Fares Mohamed</span>
+          </div>
+          <span class="badge-pill">مسار Front-End</span>
+        </div>
+
+        <h1>ابدأ رحلتك في <span style="color:var(--primary)">Front-End</span> جوه مدار</h1>
+        <p>دروس عملية وفيديوهات شرح في HTML و CSS و JavaScript، معاينة كود فورية، اختبارات تفاعلية، وتسليم تاسكات مباشرة.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="./lesson.html" class="btn btn-primary">افتح استوديو الدروس</a>
+          <a href="#tasks" class="btn btn-ghost">ابدأ معمل التاسكات</a>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box"><div class="stat-num" id="statLessonsCount">3</div><div class="stat-label">دروس عملية</div></div>
+          <div class="stat-box"><div class="stat-num" id="statTasksCount">3</div><div class="stat-label">تاسكات متاحة</div></div>
+          <div class="stat-box"><div class="stat-num" id="statCompletedCount">0</div><div class="stat-label">دروس مكتملة</div></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3 style="margin-bottom:10px;">ماذا يميز مدار؟</h3>
+        <ul style="list-style:none;display:grid;gap:10px;color:var(--muted);">
+          <li>• مشغل فيديو شرح عملي داخل كل درس</li>
+          <li>• Live Playground + Console لالتقاط الأخطاء</li>
+          <li>• فحص تلقائي للتاسك وتنزيل ملف HTML جاهز</li>
+          <li>• لوحة أدمن لإضافة وتعديل وحذف التاسكات</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <h2 class="section-title">خريطة طريق Front-End</h2>
+      <div class="roadmap-grid">
+        <div class="step-card"><div class="step-num">01</div><h3>البيئة</h3><p style="color:var(--muted);">VS Code و Live Server وفهم عمل المتصفح.</p></div>
+        <div class="step-card"><div class="step-num">02</div><h3>HTML</h3><p style="color:var(--muted);">هيكلة دلالية نظيفة وإتاحة وصول.</p></div>
+        <div class="step-card"><div class="step-num">03</div><h3>CSS</h3><p style="color:var(--muted);">تصميم متجاوب وحركة سلسة.</p></div>
+        <div class="step-card"><div class="step-num">04</div><h3>JavaScript</h3><p style="color:var(--muted);">تفاعل حقيقي وربط بيانات ومشاريع.</p></div>
+      </div>
+    </section>
+
+    <section id="lessons">
+      <h2 class="section-title">دروس مسار Front-End</h2>
+      <p class="section-sub">ابحث أو فلتر حسب المسار وافتح أي درس مع الفيديو و Live Playground.</p>
+      <div class="toolbar-row">
+        <div class="filter-bar" id="trackFilters">
+          <button class="filter-btn active" data-track="ALL">الكل</button>
+          <button class="filter-btn" data-track="HTML">HTML</button>
+          <button class="filter-btn" data-track="CSS">CSS</button>
+          <button class="filter-btn" data-track="JS">JavaScript</button>
+        </div>
+        <input type="search" id="lessonSearch" class="search-input" placeholder="ابحث عن درس..." />
+      </div>
+      <div class="grid-2" id="lessonsContainer"></div>
+    </section>
+
+    <section id="quiz">
+      <h2 class="section-title">بنك الأسئلة التفاعلي (18 سؤال)</h2>
+      <p class="section-sub">اختبر نفسك في أساسيات HTML و CSS و JavaScript.</p>
+      <div class="grid-2" id="quizContainer"></div>
+      <div style="margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="calcMainQuizBtn">احسب درجتي الكلية</button>
+        <span class="status-msg" id="mainQuizResult"></span>
+      </div>
+    </section>
+
+    <section id="tasks">
+      <h2 class="section-title">معمل التاسكات والتسليم المباشر</h2>
+      <p class="section-sub">اختر قالب جاهز أو اكتب كودك، افحصه تلقائياً، نزّله كملف HTML، أو أرسله لواتساب.</p>
+
+      <div class="filter-bar" style="margin-bottom:14px;">
+        <button type="button" class="filter-btn active" data-preset="profile">قالب صفحة تعريفية</button>
+        <button type="button" class="filter-btn" data-preset="grid">قالب كروت Grid</button>
+        <button type="button" class="filter-btn" data-preset="counter">قالب عداد JS</button>
+      </div>
+
+      <div class="task-studio">
+        <form class="card" id="taskForm">
+          <h3 style="margin-bottom:12px;">1. بيانات الطالب والكود</h3>
+          <input type="text" id="studentName" placeholder="اسمك الكامل" required />
+          <select id="taskSelect"></select>
+
+          <label style="display:block;font-size:0.85rem;color:var(--muted);margin-bottom:4px;">HTML</label>
+          <textarea class="code-editor" id="taskHtml" rows="5"></textarea>
+
+          <label style="display:block;font-size:0.85rem;color:var(--muted);margin:10px 0 4px;">CSS</label>
+          <textarea class="code-editor" id="taskCss" rows="4"></textarea>
+
+          <label style="display:block;font-size:0.85rem;color:var(--muted);margin:10px 0 4px;">JavaScript</label>
+          <textarea class="code-editor" id="taskJs" rows="4"></textarea>
+
+          <input type="text" id="taskLink" placeholder="رابط GitHub Pages / CodePen (اختياري)" style="margin-top:10px;" />
+
+          <div class="check-list" id="taskChecklist"></div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="runTaskPreviewBtn">تشغيل وفحص الكود</button>
+            <button type="button" class="btn btn-ghost" id="downloadHtmlBtn">تنزيل index.html</button>
+            <button type="button" class="btn btn-ghost" id="resetTaskDraftBtn">إعادة ضبط المسودة</button>
+            <button type="submit" class="btn btn-whatsapp">إرسال لواتساب</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <h3 style="margin-bottom:12px;">2. المعاينة الحية و Console</h3>
+          <iframe class="preview-frame" id="taskPreview" sandbox="allow-scripts"></iframe>
+          <div class="console-box" id="taskConsole">Console جاهز...</div>
+          <div style="margin-top:16px;">
+            <h4 style="margin-bottom:8px;">التاسكات المطلوبة</h4>
+            <div id="tasksList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>أكاديمية Madar للـ Front-End — Eng. Fares Mohamed</footer>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" title="العودة للأعلى" aria-label="العودة للأعلى">↑</button>
+
+  <button class="admin-fab" id="openAdminBtn" title="لوحة الأدمن" aria-label="لوحة الأدمن">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+    </svg>
+  </button>
+
+  <div class="modal" id="adminModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3>لوحة تحكم الأدمن - Madar</h3>
+        <button class="btn btn-ghost" id="closeAdminBtn">إغلاق</button>
+      </div>
+
+      <div id="adminLoginBox">
+        <p style="color:var(--muted);margin-bottom:10px;">سجّل دخولك بحساب الأدمن في Supabase Auth:</p>
+        <input type="email" id="adminEmailInput" value="Fm658933@gmail.com" placeholder="إيميل الأدمن" />
+        <input type="password" id="adminPassInput" placeholder="كلمة المرور" />
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="adminLoginBtn">دخول الأدمن</button>
+          <button class="btn btn-ghost" id="adminLogoutLoginBtn" type="button">تسجيل خروج</button>
+          <button class="btn btn-ghost" id="copyAdminSqlBtn" type="button">نسخ SQL الأدمن</button>
+        </div>
+        <div class="status-msg" id="adminAuthStatus"></div>
+      </div>
+
+      <div id="adminPanelBox" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+          <span id="adminUserLabel" style="color:var(--primary);font-weight:700;"></span>
+          <button class="btn btn-danger" id="adminLogoutBtn">تسجيل خروج</button>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <h4 style="margin-bottom:10px;" id="taskFormModeTitle">إضافة تاسك جديد</h4>
+          <input type="text" id="newTaskTitle" placeholder="عنوان التاسك" />
+          <textarea id="newTaskDesc" rows="3" placeholder="وصف المطلوب من الطالب"></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="addTaskBtn">نشر التاسك</button>
+            <button class="btn btn-ghost" id="cancelEditTaskBtn" type="button" style="display:none;">إلغاء التعديل</button>
+          </div>
+
+          <div style="margin-top:14px;">
+            <h5 style="margin-bottom:8px;color:var(--muted);">إدارة التاسكات الحالية (تعديل / حذف)</h5>
+            <div id="adminTasksList"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
+          <h4 style="margin:0;">تسليمات الطلاب</h4>
+          <button class="btn btn-ghost" id="exportCsvBtn" type="button" style="padding:7px 12px;font-size:0.84rem;">تصدير CSV</button>
+        </div>
+        <div id="submissionsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
